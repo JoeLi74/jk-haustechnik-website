@@ -1,0 +1,60 @@
+# Website Klapproth Haustechnik GmbH
+
+Schlichte, statische Website aus reinem HTML und CSS. Kein Framework, kein Build-Schritt,
+keine Datenbank: Dateien bearbeiten, auf den Webspace hochladen, fertig.
+
+## Aufbau
+
+| Datei / Ordner        | Inhalt                                                        |
+|-----------------------|---------------------------------------------------------------|
+| `index.html`          | Startseite (Visitenkarte)                                     |
+| `impressum.html`      | Impressum (Pflichtseite)                                      |
+| `datenschutz.html`    | Datenschutzerklärung (Pflichtseite)                           |
+| `themen/`             | Vorbereitete Themenseiten, **noch nicht aktiv** (siehe unten) |
+| `css/style.css`       | Gestaltung: Farben, Schrift, Abstände                         |
+| `img/logo.svg`        | Logo als Vektorgrafik (gestochen scharf in jeder Größe)       |
+| `img/favicon.svg`     | „jk“-Zeichen als Browser-Symbol                               |
+| `img/logo.png`        | Logo als PNG (Original aus dem CI-Material)                   |
+| `fonts/`              | Schrift Open Sans, lokal eingebunden (Lizenz: SIL OFL)        |
+| `robots.txt`          | Hält Suchmaschinen von den Entwurfsseiten fern                |
+
+## Corporate Design
+
+- **Blau:** RGB 22 / 65 / 148 = `#164194` · CMYK 100/80/0/0 · Pantone 287 C · RAL 5002 Ultramarinblau
+- **Silber:** heller Hintergrund `#e6e7ee` (Logodarstellung „auf Silber“)
+- **Schrift:** Open Sans (wie auf Visitenkarte/Anzeige). Sie wird vom eigenen Server geladen,
+  nicht von Google. Das ist datenschutzrechtlich wichtig.
+- Die Farben stehen zentral oben in `css/style.css` unter `:root`.
+
+## Vor der Veröffentlichung
+
+Alle Stellen, die noch fehlen, sind gelb markiert (`class="platzhalter"`). Suchen nach
+`platzhalter` in `impressum.html` und `datenschutz.html` und die Angaben eintragen, danach
+die `<span class="platzhalter">…</span>`-Hülle entfernen.
+
+## Inhalte ändern
+
+Einfach die HTML-Datei in einem Texteditor öffnen (z. B. Visual Studio Code oder Notepad++),
+Text ändern, speichern, hochladen. Telefonnummer und E-Mail stehen auf jeder Seite im Klartext
+und können per Suchen/Ersetzen geändert werden.
+
+## Themenseiten aktivieren
+
+Vorbereitet sind Heizung, Wärmepumpe, Badezimmer, Lüftung und Photovoltaik in `themen/`.
+Sie sind nirgends verlinkt und für Suchmaschinen gesperrt. Zum Aktivieren:
+
+1. In der Themenseite den Text schreiben und den gelben Platzhalter entfernen.
+2. In der Themenseite die Zeile `<meta name="robots" content="noindex, nofollow">` löschen.
+3. In `index.html`, `impressum.html` und `datenschutz.html` den auskommentierten Block
+   `NAVIGATION (noch nicht aktiv)` freischalten, also `<!--` und `-->` drumherum entfernen.
+   Nicht gewünschte Themen einfach aus der Liste löschen.
+   In `index.html` dann auch `class="startseite"` am `<body>` behalten, die Karte bleibt mittig.
+4. In `robots.txt` die Zeile `Disallow: /themen/` löschen.
+
+Eine neue Themenseite anlegen: eine vorhandene Datei in `themen/` kopieren, umbenennen
+(nur Kleinbuchstaben, keine Umlaute, z. B. `solarthermie.html`), Titel und Text anpassen
+und in allen Navigationen ergänzen.
+
+## Lokal ansehen
+
+`index.html` per Doppelklick im Browser öffnen.
