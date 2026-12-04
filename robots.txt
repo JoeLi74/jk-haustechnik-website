@@ -1,0 +1,3 @@
+User-agent: *
+# Themenseiten sind noch Entwürfe. Beim Aktivieren diese Zeile löschen:
+Disallow: /themen/

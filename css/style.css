@@ -1,0 +1,152 @@
+/* ==========================================================
+   Klapproth Haustechnik GmbH – Stylesheet
+   Farben laut CI (Darstellung.pdf):
+     Blau:   Pantone 287 C · RAL 5002 Ultramarinblau · RGB 22/65/148
+     Silber: Hintergrund für Logodarstellung
+   Schrift: Open Sans (lokal eingebunden, keine Google-Server)
+   ========================================================== */
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/open-sans.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --blau: #164194;        /* RGB 22/65/148 */
+  --blau-dunkel: #0f2f6e;
+  --silber: #e6e7ee;
+  --text: #1e2a3c;
+  --text-hell: #5a6475;
+  --weiss: #ffffff;
+  --max: 46rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Open Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--silber);
+}
+
+a { color: var(--blau); }
+a:hover, a:focus { color: var(--blau-dunkel); }
+
+/* ---------- Kopf ---------- */
+.kopf {
+  background: var(--weiss);
+  border-bottom: 4px solid var(--blau);
+}
+.kopf .innen {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.kopf img { display: block; height: 52px; width: auto; }
+
+/* Navigation (für spätere Themenseiten, derzeit auskommentiert) */
+.nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.nav a { text-decoration: none; font-weight: 600; font-size: .95rem; }
+.nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
+
+/* ---------- Inhalt ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+h1, h2, h3 { color: var(--blau); line-height: 1.25; }
+h1 { font-size: 1.75rem; font-weight: 700; margin: 0 0 1.5rem; }
+h2 { font-size: 1.2rem; font-weight: 700; margin: 2rem 0 .5rem; }
+h3 { font-size: 1rem; font-weight: 700; margin: 1.25rem 0 .25rem; }
+
+.blatt {
+  background: var(--weiss);
+  padding: 2rem 1.75rem;
+  border-radius: 4px;
+}
+
+/* ---------- Visitenkarte (Startseite) ---------- */
+.startseite main { display: flex; align-items: center; justify-content: center; }
+
+.karte {
+  display: flex;
+  width: 100%;
+  max-width: 40rem;
+  background: var(--weiss);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(22, 65, 148, .12);
+}
+.karte .streifen {
+  flex: 0 0 3.25rem;
+  background: var(--blau);
+  color: var(--weiss);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.karte .streifen span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: .14em;
+  font-weight: 600;
+  font-size: .9rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.karte .inhalt { flex: 1; padding: 2.5rem 2.25rem; text-align: right; }
+.karte .logo { display: block; width: 100%; max-width: 21rem; height: auto; margin: 0 0 2.25rem auto; }
+.karte address { font-style: normal; color: var(--blau); font-size: 1.15rem; font-weight: 300; line-height: 1.5; }
+.karte address a { text-decoration: none; }
+.karte address a:hover { text-decoration: underline; }
+.karte .telefon { font-weight: 600; }
+
+.intro { text-align: center; color: var(--text-hell); margin: 1.75rem auto 0; max-width: 32rem; }
+
+/* ---------- Fuß ---------- */
+.fuss { background: var(--blau); color: var(--weiss); font-size: .9rem; }
+.fuss .innen {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  justify-content: space-between;
+}
+.fuss a { color: var(--weiss); text-decoration: none; }
+.fuss a:hover, .fuss a:focus { text-decoration: underline; color: var(--weiss); }
+.fuss ul { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+
+/* Platzhalter deutlich markieren – vor Veröffentlichung ersetzen! */
+.platzhalter { background: #fff3b0; outline: 1px dashed #c9a400; padding: 0 .2em; }
+
+/* ---------- Mobil ---------- */
+@media (max-width: 34rem) {
+  .karte .streifen { flex-basis: 2.5rem; }
+  .karte .streifen span { font-size: .75rem; }
+  .karte .inhalt { padding: 1.75rem 1.25rem; }
+  .karte address { font-size: 1rem; }
+  .blatt { padding: 1.5rem 1.1rem; }
+  h1 { font-size: 1.45rem; }
+}
