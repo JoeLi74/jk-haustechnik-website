@@ -1,5 +1,7 @@
-# Automatisches Hochladen der Website zu DomainFactory per FTPS.
-# Läuft bei jedem Push auf "main" und lässt sich unter "Actions" auch von Hand starten.
+# Hochladen der Website zu DomainFactory per FTPS (Alternative zu cPanel Git).
+# Derzeit nur von Hand startbar (Actions > Run workflow), weil das Deployment
+# über cPanel "Git Version Control" läuft (siehe .cpanel.yml und README.md).
+# Für automatisches Hochladen bei jedem Push die Zeilen unter "push:" wieder einkommentieren.
 #
 # Benötigte Repository-Secrets (Settings > Secrets and variables > Actions):
 #   FTP_SERVER      FTP-Servername laut DomainFactory/cPanel (z. B. ftp.jk-haustechnik.de)
@@ -12,8 +14,8 @@
 name: Deploy zu DomainFactory
 
 on:
-  push:
-    branches: [main]
+  # push:
+  #   branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -48,4 +50,5 @@ jobs:
             **/.git*/**
             .github/**
             README.md
+            .cpanel.yml
             **/.DS_Store
