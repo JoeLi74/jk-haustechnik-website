@@ -58,3 +58,21 @@ und in allen Navigationen ergänzen.
 ## Lokal ansehen
 
 `index.html` per Doppelklick im Browser öffnen.
+
+## Veröffentlichen (automatisch)
+
+Jeder Push auf `main` lädt die Website per FTPS zu DomainFactory hoch
+(`.github/workflows/deploy.yml`). Hochgeladen werden nur geänderte Dateien; `README.md` und
+`.github/` bleiben auf GitHub. Den Verlauf siehst du im Reiter **Actions**, dort kannst du
+den Upload über **Run workflow** auch von Hand starten.
+
+Einmalig einzurichten unter **Settings > Secrets and variables > Actions > New repository secret**:
+
+| Secret           | Inhalt                                                          |
+|------------------|-----------------------------------------------------------------|
+| `FTP_SERVER`     | FTP-Server aus dem DomainFactory-Kundenmenü bzw. cPanel         |
+| `FTP_USERNAME`   | FTP-Benutzername                                                |
+| `FTP_PASSWORD`   | FTP-Passwort                                                    |
+| `FTP_SERVER_DIR` | optional, Zielordner mit `/` am Ende, Standard `./public_html/` |
+
+Solange die Secrets fehlen, wird der Upload übersprungen.
