@@ -59,10 +59,36 @@ und in allen Navigationen ergänzen.
 
 `index.html` per Doppelklick im Browser öffnen.
 
-## Veröffentlichen (automatisch)
+## Veröffentlichen über cPanel „Git Version Control“ (Standard)
 
-Jeder Push auf `main` lädt die Website per FTPS zu DomainFactory hoch
-(`.github/workflows/deploy.yml`). Hochgeladen werden nur geänderte Dateien; `README.md` und
+DomainFactory holt sich den Code selbst von GitHub. Was veröffentlicht wird, steht in
+`.cpanel.yml` (nur die Website-Dateien, nach `public_html`).
+
+**Einmalig einrichten**
+
+1. cPanel > *Sicherheit > SSH-Zugriff > SSH-Schlüssel verwalten > Neuen Schlüssel generieren*.
+   Name `id_rsa` lassen, Typ RSA 4096, **kein** Passwort. Danach den Schlüssel unter
+   *Öffentliche Schlüssel* autorisieren und mit *Anzeigen/Herunterladen* den öffentlichen
+   Schlüssel (beginnt mit `ssh-rsa`) kopieren.
+2. GitHub > Repository > *Settings > Deploy keys > Add deploy key*: Titel „DomainFactory“,
+   Schlüssel einfügen, *Allow write access* **nicht** ankreuzen.
+3. cPanel > *Dateien > Git™ Version Control > Erstellen*:
+   - *Klonen eines Repositorys*: an
+   - Klon-URL: `git@github.com:JoeLi74/jk-haustechnik-website.git`
+   - Repository-Pfad: z. B. `repositories/jk-haustechnik-website` (**nicht** `public_html`)
+   - Name: `jk-haustechnik-website`
+4. Repository *Verwalten > Pull or Deploy > Deploy HEAD Commit*.
+
+**Nach jeder Änderung**
+
+cPanel > *Git™ Version Control > Verwalten > Pull or Deploy*:
+erst *Update from Remote*, dann *Deploy HEAD Commit*.
+
+## Alternative: Hochladen per FTPS (GitHub Actions)
+
+Derzeit nur von Hand startbar (*Actions > Run workflow*). Der Workflow lädt die Website per
+FTPS zu DomainFactory hoch (`.github/workflows/deploy.yml`). Für automatisches Hochladen bei
+jedem Push dort die Zeilen unter `push:` wieder einkommentieren. Hochgeladen werden nur geänderte Dateien; `README.md` und
 `.github/` bleiben auf GitHub. Den Verlauf siehst du im Reiter **Actions**, dort kannst du
 den Upload über **Run workflow** auch von Hand starten.
 
