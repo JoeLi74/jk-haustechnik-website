@@ -1,0 +1,52 @@
+# Veröffentlicht die Website über GitHub Pages.
+# Läuft automatisch bei jeder Änderung auf dem Branch "main" und kann unter
+# Actions > "Website veröffentlichen" > "Run workflow" auch von Hand gestartet werden.
+#
+# Veröffentlicht werden nur die Website-Dateien (siehe Schritt "Website-Dateien
+# zusammenstellen"). README.md und .github/ bleiben nur auf GitHub.
+#
+# Einmalig nötig: Settings > Pages > Source = "GitHub Actions" (siehe README.md).
+
+name: Website veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v6
+
+      - name: Website-Dateien zusammenstellen
+        run: |
+          mkdir _site
+          cp index.html impressum.html datenschutz.html robots.txt CNAME _site/
+          cp -R css fonts img themen _site/
+
+      - name: GitHub Pages vorbereiten
+        uses: actions/configure-pages@v5
+
+      - name: Dateien hochladen
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4
