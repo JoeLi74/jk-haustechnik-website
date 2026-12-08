@@ -1,7 +1,8 @@
 # Website Klapproth Haustechnik GmbH
 
 Schlichte, statische Website aus reinem HTML und CSS. Kein Framework, kein Build-Schritt,
-keine Datenbank: Dateien bearbeiten, auf den Webspace hochladen, fertig.
+keine Datenbank: Dateien bearbeiten, auf GitHub speichern, fertig. Veröffentlicht wird
+automatisch über **GitHub Pages**.
 
 ## Aufbau
 
@@ -17,6 +18,8 @@ keine Datenbank: Dateien bearbeiten, auf den Webspace hochladen, fertig.
 | `img/logo.png`        | Logo als PNG (Original aus dem CI-Material)                   |
 | `fonts/`              | Schrift Open Sans, lokal eingebunden (Lizenz: SIL OFL)        |
 | `robots.txt`          | Hält Suchmaschinen von den Entwurfsseiten fern                |
+| `CNAME`               | Eigene Domain für GitHub Pages (`www.jk-haustechnik.de`)      |
+| `.github/workflows/pages.yml` | Veröffentlicht die Website automatisch              |
 
 ## Corporate Design
 
@@ -35,7 +38,8 @@ die `<span class="platzhalter">…</span>`-Hülle entfernen.
 ## Inhalte ändern
 
 Einfach die HTML-Datei in einem Texteditor öffnen (z. B. Visual Studio Code oder Notepad++),
-Text ändern, speichern, hochladen. Telefonnummer und E-Mail stehen auf jeder Seite im Klartext
+Text ändern, speichern, auf GitHub übernehmen (oder direkt auf github.com über das
+Stift-Symbol bearbeiten und *Commit changes* klicken). Telefonnummer und E-Mail stehen auf jeder Seite im Klartext
 und können per Suchen/Ersetzen geändert werden.
 
 ## Themenseiten aktivieren
@@ -59,46 +63,34 @@ und in allen Navigationen ergänzen.
 
 `index.html` per Doppelklick im Browser öffnen.
 
-## Veröffentlichen über cPanel „Git Version Control“ (Standard)
+## Veröffentlichen über GitHub Pages
 
-DomainFactory holt sich den Code selbst von GitHub. Was veröffentlicht wird, steht in
-`.cpanel.yml` (nur die Website-Dateien, nach `public_html`).
+Jede Änderung auf dem Branch `main` wird automatisch veröffentlicht, meist innerhalb von
+ein bis zwei Minuten. Den Verlauf siehst du im Reiter **Actions** unter
+„Website veröffentlichen“. Dort kannst du über **Run workflow** auch von Hand neu veröffentlichen.
+Veröffentlicht werden nur die Website-Dateien; `README.md` und `.github/` bleiben auf GitHub.
+
+Die E-Mails (info@jk-haustechnik.de) laufen weiter über DomainFactory. Nur die Website liegt bei GitHub.
 
 **Einmalig einrichten**
 
-1. cPanel > *Sicherheit > SSH-Zugriff > SSH-Schlüssel verwalten > Neuen Schlüssel generieren*.
-   Name `id_rsa` lassen, Typ RSA 4096, **kein** Passwort. Danach den Schlüssel unter
-   *Öffentliche Schlüssel* autorisieren und mit *Anzeigen/Herunterladen* den öffentlichen
-   Schlüssel (beginnt mit `ssh-rsa`) kopieren.
-2. GitHub > Repository > *Settings > Deploy keys > Add deploy key*: Titel „DomainFactory“,
-   Schlüssel einfügen, *Allow write access* **nicht** ankreuzen.
-3. cPanel > *Dateien > Git™ Version Control > Erstellen*:
-   - *Klonen eines Repositorys*: an
-   - Klon-URL: `git@github.com:JoeLi74/jk-haustechnik-website.git`
-   - Repository-Pfad: z. B. `repositories/jk-haustechnik-website` (**nicht** `public_html`)
-   - Name: `jk-haustechnik-website`
-4. Repository *Verwalten > Pull or Deploy > Deploy HEAD Commit*.
+1. Repository öffentlich machen (bei einem kostenlosen GitHub-Konto nötig):
+   *Settings > General > ganz unten „Danger Zone“ > Change visibility > Make public*.
+2. *Settings > Pages > Build and deployment > Source*: **GitHub Actions** wählen.
+3. *Settings > Pages > Custom domain*: `www.jk-haustechnik.de` eintragen, *Save*.
+4. DNS bei DomainFactory (Kundenmenü > Domains > jk-haustechnik.de > DNS-Einstellungen):
 
-**Nach jeder Änderung**
+   | Name / Host | Typ   | Wert                  |
+   |-------------|-------|-----------------------|
+   | `www`       | CNAME | `joeli74.github.io.`  |
+   | `@` (leer)  | A     | `185.199.108.153`     |
+   | `@` (leer)  | A     | `185.199.109.153`     |
+   | `@` (leer)  | A     | `185.199.110.153`     |
+   | `@` (leer)  | A     | `185.199.111.153`     |
 
-cPanel > *Git™ Version Control > Verwalten > Pull or Deploy*:
-erst *Update from Remote*, dann *Deploy HEAD Commit*.
+   Vorhandene andere A-Einträge (und AAAA-Einträge) für `@` und `www` entfernen.
+   **MX-Einträge und alles rund um E-Mail nicht anfassen.**
+5. Wenn GitHub unter *Settings > Pages* „DNS check successful“ zeigt (kann einige Stunden
+   dauern): Haken bei **Enforce HTTPS** setzen.
 
-## Alternative: Hochladen per FTPS (GitHub Actions)
-
-Derzeit nur von Hand startbar (*Actions > Run workflow*). Der Workflow lädt die Website per
-FTPS zu DomainFactory hoch (`.github/workflows/deploy.yml`). Für automatisches Hochladen bei
-jedem Push dort die Zeilen unter `push:` wieder einkommentieren. Hochgeladen werden nur geänderte Dateien; `README.md` und
-`.github/` bleiben auf GitHub. Den Verlauf siehst du im Reiter **Actions**, dort kannst du
-den Upload über **Run workflow** auch von Hand starten.
-
-Einmalig einzurichten unter **Settings > Secrets and variables > Actions > New repository secret**:
-
-| Secret           | Inhalt                                                          |
-|------------------|-----------------------------------------------------------------|
-| `FTP_SERVER`     | FTP-Server aus dem DomainFactory-Kundenmenü bzw. cPanel         |
-| `FTP_USERNAME`   | FTP-Benutzername                                                |
-| `FTP_PASSWORD`   | FTP-Passwort                                                    |
-| `FTP_SERVER_DIR` | optional, Zielordner mit `/` am Ende, Standard `./public_html/` |
-
-Solange die Secrets fehlen, wird der Upload übersprungen.
+Wenn die Domain einmal wechselt, in `CNAME` und unter *Settings > Pages > Custom domain* ändern.
