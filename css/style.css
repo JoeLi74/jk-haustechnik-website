@@ -183,3 +183,17 @@ h3 { font-size: 1rem; font-weight: 700; margin: 1.25rem 0 .25rem; }
   .fuss { font-size: .8rem; }
   .fuss .innen { padding: .4rem 1.25rem; }
 }
+
+/* Tablets hochkant und große Bildschirme: Visitenkarte größer,
+   damit die Fläche genutzt wird (passt weiterhin ohne Scrollen) */
+@media (min-width: 46rem) and (min-height: 56rem) {
+  .startseite main { max-width: 54rem; }
+  .startseite main > div { width: 100%; max-width: 48rem; }
+  .karte { max-width: 48rem; }
+  .karte .streifen { flex-basis: 4rem; }
+  .karte .streifen span { font-size: 1.05rem; }
+  .karte .inhalt { padding: 3rem 3rem; }
+  .karte .logo { max-width: 27rem; margin-bottom: 2.75rem; }
+  .karte address { font-size: 1.45rem; }
+  .intro { font-size: 1.15rem; max-width: 38rem; margin-top: 2rem; }
+}
