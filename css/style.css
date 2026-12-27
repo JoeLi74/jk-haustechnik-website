@@ -86,6 +86,8 @@ h3 { font-size: 1rem; font-weight: 700; margin: 1.25rem 0 .25rem; }
   border-radius: 4px;
 }
 
+.blatt img { max-width: 100%; height: auto; }
+
 /* ---------- Visitenkarte (Startseite) ----------
    Ziel: komplette Seite auf einen Blick, ohne Scrollen.
    Abstände wachsen/schrumpfen mit der Bildschirmhöhe (vh). */
@@ -124,6 +126,7 @@ h3 { font-size: 1rem; font-weight: 700; margin: 1.25rem 0 .25rem; }
   white-space: nowrap;
 }
 .karte .inhalt { flex: 1; padding: clamp(1.25rem, 5vh, 2.5rem) 2.25rem; text-align: right; }
+.karte h1 { margin: 0; }
 .karte .logo { display: block; width: 100%; max-width: 21rem; height: auto; margin: 0 0 clamp(1rem, 4vh, 2.25rem) auto; }
 .karte address { font-style: normal; color: var(--blau); font-size: 1.15rem; font-weight: 300; line-height: 1.5; }
 .karte address a { text-decoration: none; }

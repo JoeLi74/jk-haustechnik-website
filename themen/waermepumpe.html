@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <!-- Sicherheit: nur eigene Dateien erlaubt, keine Skripte, Formulare oder Fremdinhalte (siehe README.md) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- ENTWURF: Diese Seite ist noch nicht verlinkt. Vor dem Aktivieren die
        folgende "noindex"-Zeile entfernen (siehe README.md). -->
@@ -38,7 +40,7 @@
            <p>Absatz …</p>
            <ul><li>Aufzählungspunkt</li></ul>
            Bilder in den Ordner img/ legen und so einbinden:
-           <img src="../img/bildname.jpg" alt="Kurze Bildbeschreibung" style="max-width:100%;height:auto">
+           <img src="../img/bildname.jpg" alt="Kurze Bildbeschreibung">
       -->
       <p><span class="platzhalter">[Text zum Thema Wärmepumpe folgt]</span></p>
 

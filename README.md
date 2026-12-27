@@ -20,6 +20,7 @@ automatisch über **GitHub Pages**.
 | `robots.txt`          | Hält Suchmaschinen von den Entwurfsseiten fern                |
 | `CNAME`               | Eigene Domain für GitHub Pages (`www.jk-haustechnik.de`)      |
 | `.github/workflows/pages.yml` | Veröffentlicht die Website automatisch              |
+| `.github/dependabot.yml` | Schlägt Updates für die Veröffentlichung vor             |
 
 ## Corporate Design
 
@@ -58,6 +59,16 @@ Sie sind nirgends verlinkt und für Suchmaschinen gesperrt. Zum Aktivieren:
 Eine neue Themenseite anlegen: eine vorhandene Datei in `themen/` kopieren, umbenennen
 (nur Kleinbuchstaben, keine Umlaute, z. B. `solarthermie.html`), Titel und Text anpassen
 und in allen Navigationen ergänzen.
+
+## Sicherheit
+
+- Jede Seite enthält im `<head>` eine **Content-Security-Policy**. Sie erlaubt nur eigene Dateien
+  (CSS, Bilder, Schrift) und blockiert Skripte, Formulare und Inhalte fremder Server.
+  Deshalb wirken auch `style="…"`-Angaben im HTML nicht: Gestaltung immer in `css/style.css`.
+  Wer später z. B. eine Karte oder ein Formular einbaut, muss diese Zeile auf der Seite anpassen
+  (und die Datenschutzerklärung).
+- Die GitHub Actions sind auf feste Versionen gesetzt. **Dependabot** schlägt monatlich Updates
+  als Pull Request vor.
 
 ## Lokal ansehen
 
